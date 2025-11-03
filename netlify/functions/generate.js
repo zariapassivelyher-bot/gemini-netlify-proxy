@@ -5,8 +5,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const ALLOW_ORIGINS = [
-  "http://localhost:8888", // netlify dev
-  // add your deployed site URL below after first deploy, e.g. "https://your-site.netlify.app"
+  "http://localhost:8888",
+  "https://funny-fox-ad4a49.netlify.app"
 ];
 
 function corsHeaders(origin) {
@@ -35,7 +35,7 @@ export async function handler(event, context) {
   }
 
   try {
-    const { prompt, system, model = "gemini-1.5-flash" } = JSON.parse(event.body || "{}") ?? {};
+    const { prompt, system, model = "gemini-1.5-flash-latest" } = JSON.parse(event.body || "{}") ?? {};
 
     if (!prompt || typeof prompt !== "string" || prompt.trim().length === 0) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Missing prompt" }) };
